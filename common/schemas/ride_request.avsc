@@ -1,0 +1,15 @@
+{
+  "namespace": "com.ridesharing",
+  "type": "record",
+  "name": "RideRequest",
+  "fields": [
+    {"name": "ride_id", "type": "string"},
+    {"name": "rider_id", "type": "string"},
+    {"name": "latitude", "type": "double"},
+    {"name": "longitude", "type": "double"},
+    {"name": "destination_latitude", "type": "double"},
+    {"name": "destination_longitude", "type": "double"},
+    {"name": "type", "type": "string", "default": "Pool"}
+  ]
+}
+

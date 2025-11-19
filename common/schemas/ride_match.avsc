@@ -1,0 +1,13 @@
+{
+  "namespace": "com.ridesharing",
+  "type": "record",
+  "name": "RideMatch",
+  "fields": [
+    {"name": "match_id", "type": "string"},
+    {"name": "ride_id", "type": "string"},
+    {"name": "rider_id", "type": "string"},
+    {"name": "driver_id", "type": "string"},
+    {"name": "estimated_arrival_time", "type": "double"}
+  ]
+}
+

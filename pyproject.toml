@@ -1,0 +1,26 @@
+[tool.poetry]
+name = "kafka-ride-sharing"
+version = "0.1.0"
+description = "Ride sharing platform MVP with Kafka"
+authors = ["Admin <admin@example.com>"]
+packages = [
+    { include = "common" },
+    { include = "services" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+fastapi = "^0.109.0"
+uvicorn = "^0.27.0"
+confluent-kafka = {extras = ["avro", "schema-registry"], version = "^2.3.0"}
+faust-streaming = "^0.10.0"
+requests = "^2.31.0"
+avro = "^1.11.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+

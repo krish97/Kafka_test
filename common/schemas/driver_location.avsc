@@ -1,0 +1,12 @@
+{
+  "namespace": "com.ridesharing",
+  "type": "record",
+  "name": "DriverLocation",
+  "fields": [
+    {"name": "driver_id", "type": "string"},
+    {"name": "latitude", "type": "double"},
+    {"name": "longitude", "type": "double"},
+    {"name": "status", "type": "string", "default": "Available"}
+  ]
+}
+
