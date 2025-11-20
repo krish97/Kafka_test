@@ -104,23 +104,22 @@ async def match_rides(requests):
             }
             
             # Produce match
-        # Note: Faust's send() usually expects the topic's value_type.
-        # We need to serialize before sending since our topic is bytes.
-        
-        try:
-            match_bytes = ride_match_serializer(match_data, SerializationContext(config.TOPIC_RIDE_MATCHES, MessageField.VALUE))
-            match_key_bytes = string_serializer(match_id)
+            # Note: Faust's send() usually expects the topic's value_type.
+            # We need to serialize before sending since our topic is bytes.
             
-            await ride_matches_topic.send(key=match_key_bytes, value=match_bytes)
-            
-            # Mark driver as Busy
-            matched_driver['status'] = 'Busy'
-            drivers_table[matched_driver['driver_id']] = matched_driver
-            
-            logger.info(f"Matched Ride {ride_req['ride_id']} with Driver {matched_driver['driver_id']}")
-        except Exception as e:
-            logger.error(f"Error producing match: {e}")
-
+            try:
+                match_bytes = ride_match_serializer(match_data, SerializationContext(config.TOPIC_RIDE_MATCHES, MessageField.VALUE))
+                match_key_bytes = string_serializer(match_id)
+                
+                await ride_matches_topic.send(key=match_key_bytes, value=match_bytes)
+                
+                # Mark driver as Busy
+                matched_driver['status'] = 'Busy'
+                drivers_table[matched_driver['driver_id']] = matched_driver
+                
+                logger.info(f"Matched Ride {ride_req['ride_id']} with Driver {matched_driver['driver_id']}")
+            except Exception as e:
+                logger.error(f"Error producing match: {e}")
         else:
             logger.warning(f"No drivers available for ride {ride_req['ride_id']}")
 

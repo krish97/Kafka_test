@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/krishna/.cache/pypoetry/virtualenvs/kafka-ride-sharing-CXfE2XVV-py3.12/bin/faust", line 5, in <module>
+    from faust.cli.faust import cli
+  File "/home/krishna/.cache/pypoetry/virtualenvs/kafka-ride-sharing-CXfE2XVV-py3.12/lib/python3.12/site-packages/faust/cli/faust.py", line 9, in <module>
+    from .model import model
+  File "/home/krishna/.cache/pypoetry/virtualenvs/kafka-ride-sharing-CXfE2XVV-py3.12/lib/python3.12/site-packages/faust/cli/model.py", line 9, in <module>
+    from faust.models import registry
+  File "/home/krishna/.cache/pypoetry/virtualenvs/kafka-ride-sharing-CXfE2XVV-py3.12/lib/python3.12/site-packages/faust/models/__init__.py", line 5, in <module>
+    from .record import Record
+  File "/home/krishna/.cache/pypoetry/virtualenvs/kafka-ride-sharing-CXfE2XVV-py3.12/lib/python3.12/site-packages/faust/models/record.py", line 21, in <module>
+    from mode.utils.compat import OrderedDict
+ImportError: cannot import name 'OrderedDict' from 'mode.utils.compat' (/home/krishna/.cache/pypoetry/virtualenvs/kafka-ride-sharing-CXfE2XVV-py3.12/lib/python3.12/site-packages/mode/utils/compat.py)
